@@ -1077,11 +1077,16 @@ figcaption {
   /* Stacked mobile cards for 4-column manual export table so Free/Pro never clip off-screen */
   table.stack-mobile thead { display: none; }
   table.stack-mobile,
+  table.stack-mobile caption,
   table.stack-mobile tbody,
   table.stack-mobile tr,
   table.stack-mobile td {
     display: block;
     width: 100%;
+  }
+  table.stack-mobile caption {
+    padding: 12px 12px 4px;
+    margin-bottom: 0;
   }
   table.stack-mobile tr {
     border-bottom: 2px solid var(--rule);

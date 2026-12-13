@@ -33,6 +33,10 @@
     });
   });
   syncThemeButtons();
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', syncThemeButtons);
+  }
 
   // 2. WAI-ARIA APG Tablist helper (Arrow / Home / End + roving tabindex)
   function wireTablist(listSelector, onActivate, vertical) {
