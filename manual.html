@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaultMail User Manual (v1.0.0) | Offline Outlook .OST &amp; .PST Viewer &amp; Converter</title>
+  <meta name="description" content="Complete user manual for VaultMail v1.0.0 on Windows 10 and 11: locating Outlook .OST and .PST files, searching, exporting to EML, MBOX, PST, CSV, PDF, and Bulk Attachments, shortcuts, and troubleshooting.">
+  <style>
+    :root {
+      --paper: #f4f2ec;
+      --paper-2: #eae6dc;
+      --surface: #ffffff;
+      --ink: #111318;
+      --ink-2: #3f4654;
+      --ink-3: #5e6675;
+      --rule: #d5cfc2;
+      --rule-strong: #9aa0ad;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --ok-bg: #dcfce7;
+      --ok-fg: #14532d;
+      --warn-bg: #fef3c7;
+      --warn-fg: #78350f;
+      --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0f1115;
+        --paper-2: #181d26;
+        --surface: #151922;
+        --ink: #edf1f7;
+        --ink-2: #c2cad6;
+        --ink-3: #96a1b2;
+        --rule: #28303f;
+        --rule-strong: #4a5568;
+        --accent: #60a5fa;
+        --accent-dark: #93c5fd;
+        --ok-bg: #122b1e;
+        --ok-fg: #86efac;
+        --warn-bg: #2e2108;
+        --warn-fg: #fcd34d;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 16px; }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      min-height: 44px;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .top-links a:hover { color: var(--accent); }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .content {
+      order: 2;
+      max-width: 68ch;
+      min-width: 0;
+    }
+
+    .toc {
+      order: 1;
+      position: sticky;
+      top: 76px;
+      border-right: 1px solid var(--rule);
+      padding-right: 20px;
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin: 0 0 12px;
+    }
+
+    .toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 2px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 500;
+      border-left: 2px solid transparent;
+    }
+
+    .toc a:hover {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .toc a.active {
+      background: var(--paper-2);
+      color: var(--accent);
+      font-weight: 700;
+      border-left-color: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+    }
+
+    .doc-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 23px;
+      letter-spacing: -0.015em;
+      margin: 42px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 84px;
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      margin: 22px 0 8px;
+    }
+
+    p { margin: 0 0 14px; color: var(--ink-2); }
+    ul, ol { margin: 0 0 16px; padding-left: 20px; color: var(--ink-2); }
+    li { margin-bottom: 7px; }
+
+    code, kbd {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--paper-2);
+      color: var(--ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    kbd {
+      border: 1px solid var(--rule-strong);
+      font-size: 0.82em;
+      padding: 1px 6px;
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 15px 18px;
+      margin: 18px 0 22px;
+    }
+
+    .callout.warn {
+      border-left-color: #b45309;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-family: var(--font-display);
+    }
+
+    .callout p { margin: 0; font-size: 15px; }
+
+    .path-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      font-size: 14.5px;
+    }
+
+    caption {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--paper-2);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    figure {
+      margin: 20px 0 26px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--ink-3);
+      border-top: 1px solid var(--rule);
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 26px 24px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .content { order: 1; }
+      .toc {
+        order: 0;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 0 0 18px;
+      }
+      .toc ol {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 8px 16px; gap: 8px; }
+      .top-links { gap: 12px; font-size: 13.5px; }
+      .layout { padding: 24px 16px 56px; }
+      th, td { padding: 9px 10px; font-size: 13.5px; }
+    }
+
+    @media print {
+      .topbar, .toc, .skip-link { display: none; }
+      body { background: #ffffff; color: #000000; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .content { max-width: none; }
+      figure, .callout, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="store-kit/art/store-logo-300x300.png" alt="VaultMail icon" width="30" height="30">
+        <span>VaultMail Manual</span>
+      </a>
+      <nav class="top-links" aria-label="Manual navigation">
+        <a href="index.html">Product Page</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main" class="content">
+      <h1>VaultMail User Manual</h1>
+      <div class="doc-meta">Version 1.0.0 · Windows 10 (2004+) &amp; Windows 11 (x64 &amp; ARM64) · 100% Offline</div>
+
+      <p>VaultMail opens Microsoft Outlook <code>.OST</code> and <code>.PST</code> mailbox files directly on Windows without Microsoft Outlook installed. Reading, searching, previewing, and exporting run strictly offline on your PC, and source mailbox files are always opened read-only.</p>
+
+      <h2 id="requirements">1. System Requirements</h2>
+      <ul>
+        <li><strong>Operating System:</strong> Windows 10 (version 2004 / build 19041 or later) or Windows 11.</li>
+        <li><strong>Architecture:</strong> 64-bit x64 or ARM64.</li>
+        <li><strong>Required Software:</strong> None. Microsoft Outlook is not required; Microsoft Edge WebView2 Runtime is built into Windows 10 and 11.</li>
+        <li><strong>Internet Connection:</strong> Not required for opening, reading, searching, or exporting. An internet connection is needed only if you purchase or restore Pro through Microsoft Store.</li>
+      </ul>
+
+      <h2 id="opening">2. Locating and Opening a Mailbox (.OST or .PST)</h2>
+
+      <div class="callout">
+        <strong>Where Windows Outlook stores mailbox files</strong>
+        <p>If Outlook is no longer installed or will not start, check these default folders in File Explorer (paste the path into the File Explorer address bar):</p>
+        <ul class="path-list">
+          <li><strong>Cached Exchange / Microsoft 365 (<code>.ost</code>):</strong> <code>%LOCALAPPDATA%\Microsoft\Outlook</code></li>
+          <li><strong>Local Outlook Data Files (<code>.pst</code>):</strong> <code>%USERPROFILE%\Documents\Outlook Files</code></li>
+          <li><strong>Older Outlook versions (<code>.pst</code>):</strong> <code>%LOCALAPPDATA%\Microsoft\Outlook</code></li>
+        </ul>
+      </div>
+
+      <ol>
+        <li>Launch <strong>VaultMail</strong>.</li>
+        <li>Drag and drop any <code>.OST</code> or <code>.PST</code> file onto the window, or click <strong>Open Mailbox (.OST / .PST)</strong> (shortcut: <kbd>Ctrl+O</kbd>).</li>
+        <li>VaultMail opens both modern (Unicode) and older (ANSI) Outlook archives read-only, so the original file is never altered.</li>
+      </ol>
+
+      <figure>
+        <img src="store-kit/screenshots/raw/raw_04_welcome.png" alt="VaultMail Welcome screen showing drag-and-drop mailbox opener and Free vs. Pro plans" width="1240" height="760">
+        <figcaption>The Welcome screen opens any .OST or .PST file of any size free before you decide whether you need Pro export features.</figcaption>
+      </figure>
+
+      <h2 id="browsing">3. Browsing Folders, Reading Emails &amp; Saving Attachments</h2>
+      <p>Once a mailbox opens, VaultMail displays a three-pane layout:</p>
+      <ul>
+        <li><strong>Folders (left):</strong> Nested mailbox folder tree with item counts. Click any folder or press <kbd>Alt+Up</kbd> / <kbd>Alt+Down</kbd> to switch folders.</li>
+        <li><strong>Message List (center):</strong> Shows subject, sender, size, attachment badge (<code>[file]</code>), and timestamp (UTC). Click any row or press <kbd>Up</kbd> / <kbd>Down</kbd>.</li>
+        <li><strong>Preview (right):</strong> Displays Subject, From, Date, To, Cc, Bcc, clickable attachment chips, and the email body.</li>
+      </ul>
+      <p>Click <strong>HTML View / Plain Text</strong> to toggle formatted offline HTML rendering against plain text. External links open in your default Windows browser only when you click them. Click any <strong>Save &lt;filename&gt;</strong> chip in the message header to save a single attachment immediately.</p>
+
+      <figure>
+        <img src="store-kit/screenshots/raw/raw_01_dark.png" alt="VaultMail three-pane workspace in Dark mode showing folders, message list, and offline email preview" width="1240" height="760" loading="lazy">
+        <figcaption>Three-pane workspace showing nested folders, message list, formatted offline email preview, and one-click attachment save chips.</figcaption>
+      </figure>
+
+      <h2 id="searching">4. Searching and Filtering Messages</h2>
+      <p>Filter controls sit directly above the Message List and filter the currently selected folder:</p>
+      <ul>
+        <li><strong>Keyword Search (<kbd>Ctrl+F</kbd>):</strong> Matches subject and sender names or addresses case-insensitively inside the currently selected folder (including accented international characters). It does not search inside message body text or across other folders.</li>
+        <li><strong>Has Files:</strong> Shows only messages containing one or more file attachments.</li>
+        <li><strong>From / To Date Range (Pro):</strong> Enter dates in <code>YYYY-MM-DD</code> format (UTC). Invalid dates highlight the input border in red so typos are caught immediately.</li>
+        <li><strong>Reset:</strong> Appears whenever any filter is active and clears all filters in one click.</li>
+      </ul>
+
+      <figure>
+        <img src="store-kit/screenshots/raw/raw_03_light.png" alt="VaultMail Light mode showing active keyword search and attachment filtering" width="1240" height="760" loading="lazy">
+        <figcaption>VaultMail Light mode with active keyword and attachment filters applied above the Message List.</figcaption>
+      </figure>
+
+      <h2 id="exporting">5. Exporting Emails and Attachments (6 Formats)</h2>
+      <p>Click <strong>Export Emails &amp; Files...</strong> in the top bar to open the two-step Export panel:</p>
+      <ol>
+        <li><strong>Step 1 (Scope):</strong> Choose <strong>Selected folder</strong> or <strong>Entire mailbox</strong>.</li>
+        <li><strong>Step 2 (Format):</strong> Choose the output format and select a destination file or folder.</li>
+      </ol>
+
+      <figure>
+        <img src="store-kit/screenshots/raw/raw_02_export.png" alt="VaultMail two-step Export panel listing all six export formats" width="1240" height="760" loading="lazy">
+        <figcaption>Two-step Export panel: choose folder or full-mailbox scope, then launch any of the six exporters.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Supported export formats and Free vs. Pro limits</caption>
+          <thead>
+            <tr>
+              <th scope="col">Format</th>
+              <th scope="col">Output Produced</th>
+              <th scope="col">Free Tier</th>
+              <th scope="col">Pro ($29.99 once)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standard Email Files (<code>.EML</code>)</strong></td>
+              <td>One standard <code>.eml</code> file per message preserving folder structure for New Outlook, Thunderbird, and Apple Mail.</td>
+              <td>Up to 25 / folder</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td><strong>Universal Mailbox Archive (<code>.MBOX</code>)</strong></td>
+              <td>Single <code>.mbox</code> archive (selected folder) or matching folder tree of <code>.mbox</code> files (entire mailbox).</td>
+              <td>Up to 25 / folder</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td><strong>Outlook Data File (<code>.PST</code>)</strong></td>
+              <td>Standalone <code>.pst</code> file readable by Classic Outlook, written safely so cancelled exports never leave half-written files.</td>
+              <td>Up to 25 / folder</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td><strong>Email Spreadsheet Index (<code>.CSV</code>)</strong></td>
+              <td>Spreadsheet table (Folder, Subject, From, DateUTC, HasAttachments, SizeBytes) with Excel formula-injection protection.</td>
+              <td>Up to 25 / folder</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td><strong>Legal / Audit PDF Packets (<code>.PDF</code>)</strong></td>
+              <td>Paginated PDF per email with full header block (From, To, Cc, Bcc, Date, Subject) plus a companion folder holding each email's attachments.</td>
+              <td>Pro only</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td><strong>Bulk Attachment Extraction</strong></td>
+              <td>Extracts every attachment automatically into <code>&lt;Year&gt;/&lt;Sender&gt;/&lt;UniqueFilename&gt;</code> folders on disk.</td>
+              <td>Pro only</td>
+              <td>Unlimited</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Click <strong>Cancel</strong> on the progress bar at any time to stop a running export. If a damaged archive contains unreadable individual messages, VaultMail counts and skips them so the remaining healthy emails still export.</p>
+
+      <h2 id="shortcuts">6. Keyboard Shortcuts</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>VaultMail keyboard shortcuts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Shortcut</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Ctrl+O</kbd></td><td>Open an <code>.OST</code> or <code>.PST</code> file</td></tr>
+            <tr><td><kbd>Ctrl+F</kbd></td><td>Focus the Search box and select existing text</td></tr>
+            <tr><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>Move keyboard focus across toolbar buttons, filters, and export actions</td></tr>
+            <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Activate the currently focused button</td></tr>
+            <tr><td><kbd>Up</kbd> / <kbd>Down</kbd></td><td>Select the previous or next email in the Message List</td></tr>
+            <tr><td><kbd>Alt+Up</kbd> / <kbd>Alt+Down</kbd></td><td>Select the previous or next folder in the Folder tree</td></tr>
+            <tr><td><kbd>Escape</kbd></td><td>Close Export, Quick Reference, or Welcome; or clear focus from Search</td></tr>
+            <tr><td><kbd>Ctrl+A</kbd> / <kbd>Ctrl+Backspace</kbd></td><td>Select all or clear the active search or date input</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="licensing">7. Free vs. Pro Licensing</h2>
+      <p>VaultMail includes a never-expiring Free Trial on Microsoft Store with no file-size cap. Inspect your archive and test exports on up to 25 emails per folder before deciding whether to upgrade. Purchasing the full <strong>$29.99 USD</strong> license converts the trial into Pro permanently on your Microsoft account, with no recurring subscription and no emailed license keys. Click <strong>Free vs. Pro ($29.99)</strong> in the top bar at any time to upgrade or restore Pro on a new PC.</p>
+
+      <h2 id="troubleshooting">8. Troubleshooting &amp; Known Limits</h2>
+      <div class="callout warn">
+        <strong>File locked by Outlook or another process</strong>
+        <p>Close Classic Outlook completely and check Task Manager to confirm <code>OUTLOOK.EXE</code> is no longer running. Reopen the file in VaultMail, or copy the <code>.OST</code> / <code>.PST</code> file to a separate folder once Outlook exits.</p>
+      </div>
+      <ul>
+        <li><strong>Password-protected or encrypted <code>.PST</code> files:</strong> Encrypted archives that require an Outlook password prompt are not supported in v1.0.0.</li>
+        <li><strong>Empty folders:</strong> Folders with zero messages open normally without error.</li>
+        <li><strong>Missing inline images:</strong> Inline images embedded inside the email display offline. Remote images hosted on external web servers are intentionally blocked to prevent tracking.</li>
+        <li><strong>HTML preview or PDF printing unavailable:</strong> VaultMail uses the built-in Windows Microsoft Edge WebView2 Runtime for HTML rendering and PDF output. On stripped Windows installs, reinstall Microsoft Edge WebView2 Runtime from Microsoft and relaunch VaultMail.</li>
+        <li><strong>Theme appearance:</strong> VaultMail follows your Windows Light or Dark theme automatically. Click <strong>Light / Dark</strong> in the top bar to override it manually for the current session.</li>
+      </ul>
+
+      <h2 id="privacy">9. Privacy and Offline Security</h2>
+      <p>VaultMail processes all mailbox files strictly on your local Windows PC. No email bodies, attachments, filenames, or usage analytics are collected or sent over the network. Read the full <a href="privacy.html">Privacy Policy</a> for technical security details and contact information.</p>
+    </main>
+
+    <aside class="toc" aria-label="Manual sections">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#requirements">1. System Requirements</a></li>
+        <li><a href="#opening">2. Locating &amp; Opening Files</a></li>
+        <li><a href="#browsing">3. Browsing &amp; Attachments</a></li>
+        <li><a href="#searching">4. Searching &amp; Filtering</a></li>
+        <li><a href="#exporting">5. Exporting (6 Formats)</a></li>
+        <li><a href="#shortcuts">6. Keyboard Shortcuts</a></li>
+        <li><a href="#licensing">7. Free vs. Pro Licensing</a></li>
+        <li><a href="#troubleshooting">8. Troubleshooting</a></li>
+        <li><a href="#privacy">9. Privacy &amp; Security</a></li>
+      </ol>
+    </aside>
+  </div>
+
+  <footer>
+    VaultMail v1.0.0 · Offline Outlook .OST &amp; .PST Viewer &amp; Converter · <a href="index.html">Product Page</a> · <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    (function () {
+      const links = Array.from(document.querySelectorAll('.toc a'));
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const setActive = (id) => {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      };
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      }, { rootMargin: '-84px 0px -65% 0px', threshold: 0 });
+      sections.forEach(s => obs.observe(s));
+      setActive(sections[0].id);
+    })();
+  </script>
+</body>
+</html>
