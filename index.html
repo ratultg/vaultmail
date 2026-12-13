@@ -3,657 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VaultMail v1.0.0 | Offline Outlook .OST &amp; .PST Viewer &amp; Converter for Windows</title>
+  <title>VaultMail v1.0.0 | Open Outlook .OST &amp; .PST Files Without Outlook</title>
   <meta name="description" content="Open old Outlook .OST and .PST backup files on Windows 10 and 11 without Outlook installed. Read emails, save attachments, and export to EML, MBOX, PST, CSV, or PDF offline.">
+  <link rel="canonical" href="https://ratultg.github.io/vaultmail/">
+  <link rel="icon" type="image/png" href="assets/icon-64.png">
   <meta property="og:title" content="VaultMail: Open Outlook .OST &amp; .PST Files Without Outlook">
   <meta property="og:description" content="Open old Outlook .OST and .PST files directly on Windows 10 and 11 without Outlook or cloud uploads. Free trial never expires; Pro $29.99 once on Microsoft Store.">
-  <meta property="og:image" content="https://ratultg.github.io/vaultmail/store-kit/art/hero-1920x1080-branded.png">
-  <style>
-    :root {
-      --paper: #f4f2ec;
-      --paper-2: #eae6dc;
-      --surface: #ffffff;
-      --ink: #111318;
-      --ink-2: #3f4654;
-      --ink-3: #5e6675;
-      --rule: #d5cfc2;
-      --rule-strong: #9aa0ad;
-      --accent: #1d4ed8;
-      --accent-dark: #1e40af;
-      --accent-soft: #60a5fa;
-      --dark: #0f1115;
-      --dark-card: #161a21;
-      --dark-border: #28303f;
-      --dark-ink: #edf1f7;
-      --dark-ink-2: #b4becd;
-      --ok-bg: #dcfce7;
-      --ok-fg: #14532d;
-      --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-      --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #11141b;
-        --paper-2: #181d27;
-        --surface: #151923;
-        --ink: #edf1f7;
-        --ink-2: #c4ccd9;
-        --ink-3: #96a1b2;
-        --rule: #28303f;
-        --rule-strong: #4a5568;
-        --accent: #60a5fa;
-        --accent-dark: #93c5fd;
-        --ok-bg: #122b1e;
-        --ok-fg: #86efac;
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 8px;
-      background: #1d4ed8;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      text-decoration: none;
-      z-index: 200;
-    }
-    .skip-link:focus { left: 16px; }
-
-    a { color: var(--accent); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--paper);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      padding: 8px 0;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-      min-height: 44px;
-    }
-
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink-2);
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 14.5px;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary, .nav-links a.btn-primary {
-      background: #1d4ed8;
-      color: #ffffff;
-    }
-    .btn-primary:hover, .nav-links a.btn-primary:hover {
-      background: #1e40af;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--rule-strong);
-    }
-    .btn-secondary:hover {
-      background: var(--paper-2);
-      color: var(--ink);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 52px 0 60px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-      gap: 44px;
-      align-items: start;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.15rem, 3.8vw, 3.2rem);
-      line-height: 1.07;
-      letter-spacing: -0.03em;
-      margin: 0 0 16px;
-    }
-
-    .lead {
-      font-size: 17.5px;
-      color: var(--ink-2);
-      margin: 0 0 24px;
-      max-width: 48ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .ledger {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 2px solid var(--ink);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .ledger-cell {
-      padding: 12px 12px 12px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .ledger-cell:nth-child(n+3) { border-bottom: none; }
-
-    .ledger-k {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 3px;
-    }
-
-    .ledger-v {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Live App Stage (raw unframed captures for maximum UI legibility) */
-    .stage-shell {
-      background: var(--dark);
-      border: 1px solid var(--dark-border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(15, 17, 21, 0.16);
-    }
-
-    .stage-frame {
-      background: var(--dark);
-      padding: 10px 10px 0;
-    }
-
-    .stage-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px 6px 0 0;
-      border: 1px solid var(--dark-border);
-      border-bottom: none;
-    }
-
-    .stage-caption {
-      padding: 10px 14px;
-      font-size: 13.5px;
-      color: var(--dark-ink-2);
-      background: var(--dark-card);
-      border-top: 1px solid var(--dark-border);
-    }
-
-    .stage-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 12px;
-      background: var(--dark);
-      border-top: 1px solid var(--dark-border);
-    }
-
-    .stage-tab {
-      min-height: 44px;
-      padding: 8px 12px;
-      background: var(--dark-card);
-      color: var(--dark-ink-2);
-      border: 1px solid var(--dark-border);
-      border-radius: 5px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .stage-tab:hover {
-      color: var(--dark-ink);
-      border-color: #4b5563;
-    }
-
-    .stage-tab[aria-selected="true"] {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-
-    /* Sections */
-    .section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 2.6vw, 2.2rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px;
-    }
-
-    .section-sub {
-      color: var(--ink-2);
-      max-width: 64ch;
-      margin: 0 0 28px;
-      font-size: 16.5px;
-    }
-
-    /* Interactive Format Explorer (all 6 panels in DOM for noscript & Ctrl+F) */
-    .format-grid {
-      display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .format-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .format-btn {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .format-btn:hover {
-      background: var(--paper-2);
-    }
-
-    .format-btn[aria-selected="true"] {
-      background: #1d4ed8;
-      border-color: #1d4ed8;
-      color: #ffffff;
-    }
-
-    .format-badge {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--paper-2);
-      color: var(--ink-2);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .format-btn[aria-selected="true"] .format-badge {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    .format-panels, .format-detail {
-      min-width: 0;
-    }
-
-    .format-detail {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 24px 26px;
-    }
-
-    .format-detail h3 {
-      font-family: var(--font-display);
-      font-size: 21px;
-      margin: 0 0 8px;
-    }
-
-    .format-detail p {
-      color: var(--ink-2);
-      margin: 0 0 14px;
-    }
-
-    .format-meta {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-      margin-bottom: 14px;
-    }
-
-    .format-meta-k {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-bottom: 3px;
-    }
-
-    .format-meta-v {
-      font-weight: 600;
-      font-size: 14.5px;
-    }
-
-    .tree-box {
-      background: var(--dark);
-      color: var(--dark-ink);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
-      padding: 14px 16px;
-      border-radius: 6px;
-      overflow-x: auto;
-      margin: 0;
-    }
-
-    /* Walkthrough Band (single clean video, zero duplicate hero art) */
-    .dark-band {
-      background: var(--dark);
-      color: var(--dark-ink);
-      padding: 64px 0;
-    }
-
-    .dark-band h2 { color: var(--dark-ink); }
-    .dark-band .section-sub { color: var(--dark-ink-2); }
-
-    .video-shell {
-      border: 1px solid var(--dark-border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #000000;
-      max-width: 980px;
-    }
-
-    .video-shell video {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .video-note {
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--dark-ink-2);
-    }
-
-    /* Pricing & Install */
-    .table-wrap {
-      overflow-x: auto;
-      margin-bottom: 24px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      font-size: 15px;
-    }
-
-    caption {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-bottom: 8px;
-    }
-
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--rule);
-      text-align: left;
-    }
-
-    th {
-      background: var(--paper-2);
-      font-family: var(--font-display);
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .pill-yes {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 4px;
-      background: var(--ok-bg);
-      color: var(--ok-fg);
-      font-weight: 700;
-      font-size: 13px;
-    }
-
-    .install-bar {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 20px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .install-bar h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      margin: 0 0 4px;
-    }
-
-    .install-bar p {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 14.5px;
-      max-width: 60ch;
-    }
-
-    .install-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Privacy & Docs */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 22px 24px;
-    }
-
-    .card h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      margin: 0 0 10px;
-    }
-
-    .card p {
-      margin: 0 0 14px;
-      color: var(--ink-2);
-      font-size: 15px;
-    }
-
-    .card ul {
-      margin: 0 0 16px;
-      padding-left: 18px;
-      color: var(--ink-2);
-      font-size: 14.5px;
-    }
-
-    .card li { margin-bottom: 6px; }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--dark);
-      color: var(--dark-ink-2);
-      padding: 32px 0;
-      font-size: 13.5px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .footer-links a {
-      color: var(--dark-ink);
-      text-decoration: none;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-      .format-grid { grid-template-columns: minmax(0, 1fr); }
-      .two-col { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    @media (max-width: 640px) {
-      .wrap { padding: 0 16px; }
-      .hero { padding: 32px 0 40px; }
-      .section, .dark-band { padding: 44px 0; }
-      .ledger { grid-template-columns: 1fr; }
-      .ledger-cell:nth-child(3) { border-bottom: 1px solid var(--rule); }
-      .format-meta { grid-template-columns: 1fr; }
-      th, td { padding: 10px 12px; font-size: 14px; }
-    }
-  </style>
+  <meta property="og:image" content="https://ratultg.github.io/vaultmail/assets/og-card-1200x630.jpg">
+  <link rel="stylesheet" href="assets/site.css">
   <noscript>
     <style>
       .format-detail[hidden] { display: block !important; margin-bottom: 16px; }
@@ -663,20 +20,35 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header>
+  <header class="site-header">
     <div class="wrap nav-bar">
-      <a class="brand" href="#top">
-        <img src="store-kit/art/store-logo-300x300.png" alt="VaultMail icon" width="32" height="32">
+      <a class="brand" href="index.html" aria-current="page">
+        <img src="assets/icon-64.png" alt="" width="30" height="30">
         <span>VaultMail</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="#formats">Exports</a>
-        <a href="#walkthrough">Walkthrough</a>
         <a href="#pricing">Pricing</a>
         <a href="manual.html">Manual</a>
         <a href="privacy.html">Privacy</a>
-        <a class="btn btn-primary" href="#install">Microsoft Store</a>
+        <div class="nav-actions">
+          <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+          <a class="btn btn-primary" href="#install">Microsoft Store</a>
+        </div>
       </nav>
+      <div class="nav-mobile">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+        <details class="nav-drawer">
+          <summary>Menu</summary>
+          <nav class="nav-drawer-panel" aria-label="Mobile navigation">
+            <a href="#formats">Exports</a>
+            <a href="#pricing">Pricing</a>
+            <a href="manual.html">User Manual</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a class="btn-primary" href="#install">Microsoft Store</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -688,59 +60,59 @@
           <p class="lead">Have an old Outlook email file (<code>.ost</code> or <code>.pst</code>) from a previous PC, closed work account, or broken Outlook install? Open it directly on Windows 10 or 11 to read your messages, save attachments, and export to other email apps without uploading anything online.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#install">Get VaultMail Free</a>
+            <a class="btn btn-primary" href="#install">Install via Microsoft Store</a>
             <a class="btn btn-secondary" href="manual.html">Read User Manual</a>
           </div>
 
           <div class="ledger" aria-label="Product specifications">
             <div class="ledger-cell">
-              <div class="ledger-k">Version &amp; Platform</div>
-              <div class="ledger-v">v1.0.0 · Windows 10 &amp; 11 (x64 / ARM64)</div>
+              <div class="ledger-k">Version &amp; OS</div>
+              <div class="ledger-v">v1.0.0 · Windows 10/11 (x64, ARM64)</div>
             </div>
             <div class="ledger-cell">
-              <div class="ledger-k">Free Viewer</div>
-              <div class="ledger-v">Browse Any File Size · Export 25/Folder</div>
+              <div class="ledger-k">Free Trial</div>
+              <div class="ledger-v">Never Expires · Export 25/Folder</div>
             </div>
             <div class="ledger-cell">
-              <div class="ledger-k">Pro Upgrade</div>
+              <div class="ledger-k">Pro License</div>
               <div class="ledger-v">$29.99 One-Time (Microsoft Store)</div>
             </div>
             <div class="ledger-cell">
-              <div class="ledger-k">Network Policy</div>
-              <div class="ledger-v">100% Offline · Read-Only Source Access</div>
+              <div class="ledger-k">Privacy Model</div>
+              <div class="ledger-v">100% Offline · Read-Only Access</div>
             </div>
           </div>
         </div>
 
         <div class="stage-shell">
-          <div class="stage-frame" id="shot-panel" role="tabpanel" aria-labelledby="shot-tab-0" aria-live="polite">
-            <img id="shotImg" src="store-kit/screenshots/raw/raw_01_dark.png" alt="VaultMail three-pane Dark mode workspace displaying Outlook folders, message list, HTML preview, and clickable attachment chips" width="1240" height="760">
+          <div class="stage-frame" id="shot-panel" role="tabpanel" aria-labelledby="shot-tab-0">
+            <img id="shotImg" src="store-kit/screenshots/raw/raw_01_dark.png" alt="VaultMail three-pane Dark mode workspace displaying Outlook folders, message list, email preview, and clickable attachment chips" width="1240" height="791" fetchpriority="high" decoding="async">
           </div>
-          <div class="stage-caption" id="shotCaption">Dark mode workspace: browse folders, search by subject or sender, read emails offline, and save attachments in one click.</div>
+          <div class="stage-caption" id="shotCaption" aria-live="polite">Dark mode workspace: browse folders, search by subject or sender, read emails offline, and save attachments in one click.</div>
           <div class="stage-tabs" role="tablist" aria-label="Application screenshots">
             <button type="button" class="stage-tab" id="shot-tab-0" role="tab" aria-selected="true" aria-controls="shot-panel" tabindex="0"
               data-src="store-kit/screenshots/raw/raw_01_dark.png"
-              data-alt="VaultMail three-pane Dark mode workspace displaying Outlook folders, message list, HTML preview, and clickable attachment chips"
-              data-cap="Dark mode workspace: browse folders, search by subject or sender, read emails offline, and save attachments in one click.">Dark Workspace</button>
+              data-alt="VaultMail three-pane Dark mode workspace displaying Outlook folders, message list, email preview, and clickable attachment chips"
+              data-cap="Dark mode workspace: browse folders, search by subject or sender, read emails offline, and save attachments in one click.">Dark</button>
             <button type="button" class="stage-tab" id="shot-tab-1" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1"
               data-src="store-kit/screenshots/raw/raw_02_export.png"
               data-alt="VaultMail two-step Export panel listing EML, MBOX, PST, CSV, Legal PDF, and Bulk Attachment exporters"
-              data-cap="Two-step export panel: choose one folder or the entire mailbox, then export to EML, MBOX, PST, CSV, PDF packets, or Year/Sender attachments.">Export Panel</button>
+              data-cap="Two-step export panel: pick one folder or the entire mailbox, then export to EML, MBOX, PST, CSV, PDF packets, or Year/Sender attachments.">Export</button>
             <button type="button" class="stage-tab" id="shot-tab-2" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1"
               data-src="store-kit/screenshots/raw/raw_03_light.png"
               data-alt="VaultMail Light mode showing active keyword search and Has Files filter applied"
-              data-cap="Light mode with active keyword and Has Files filters narrowing the folder to matching messages and attachments.">Filtered Light Mode</button>
+              data-cap="Light mode with active keyword and Has Files filters narrowing the folder to matching messages and attachments.">Light Filter</button>
             <button type="button" class="stage-tab" id="shot-tab-3" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1"
               data-src="store-kit/screenshots/raw/raw_04_welcome.png"
               data-alt="VaultMail Welcome screen showing drag-and-drop mailbox opener, Free vs. Pro comparison, and v1.0.0 status footer"
-              data-cap="Welcome screen: drag and drop any .OST or .PST file to inspect it free, with transparent Free vs. Pro limits.">Welcome &amp; Plans</button>
+              data-cap="Welcome screen: drag and drop any .OST or .PST file to inspect it free, with transparent Free Trial vs. Pro limits.">Welcome</button>
             <button type="button" class="stage-tab" id="shot-tab-4" role="tab" aria-selected="false" aria-controls="shot-panel" tabindex="-1"
               data-src="store-kit/screenshots/raw/raw_05_output.png"
               data-alt="Exported legal PDF packet alongside organized Year and Sender attachment folders"
-              data-cap="Pro export output: paginated PDF email packets with full header metadata alongside automatically sorted Year and Sender attachment folders.">PDF &amp; Attachments</button>
+              data-cap="Pro export output: paginated PDF email packets with full header metadata alongside automatically sorted Year and Sender attachment folders.">PDF Output</button>
           </div>
           <noscript>
-            <div class="stage-caption">JavaScript is disabled. Open full captures directly: <a href="store-kit/screenshots/raw/raw_01_dark.png">Dark Workspace</a> · <a href="store-kit/screenshots/raw/raw_02_export.png">Export Panel</a> · <a href="store-kit/screenshots/raw/raw_03_light.png">Light Mode</a> · <a href="store-kit/screenshots/raw/raw_04_welcome.png">Welcome</a> · <a href="store-kit/screenshots/raw/raw_05_output.png">PDF &amp; Attachments</a>.</div>
+            <div class="stage-caption">JavaScript is disabled. Open full captures directly: <a href="store-kit/screenshots/raw/raw_01_dark.png">Dark</a> · <a href="store-kit/screenshots/raw/raw_02_export.png">Export</a> · <a href="store-kit/screenshots/raw/raw_03_light.png">Light Filter</a> · <a href="store-kit/screenshots/raw/raw_04_welcome.png">Welcome</a> · <a href="store-kit/screenshots/raw/raw_05_output.png">PDF Output</a>.</div>
           </noscript>
         </div>
       </div>
@@ -754,7 +126,7 @@
         <div class="format-grid">
           <div class="format-list" role="tablist" aria-label="Export formats" aria-orientation="vertical">
             <button type="button" class="format-btn" id="fmt-tab-eml" role="tab" aria-selected="true" aria-controls="fmt-panel-eml" tabindex="0">
-              <span>Standard Email (.EML)</span>
+              <span>Email Files (.EML)</span>
               <span class="format-badge">Free / Pro</span>
             </button>
             <button type="button" class="format-btn" id="fmt-tab-mbox" role="tab" aria-selected="false" aria-controls="fmt-panel-mbox" tabindex="-1">
@@ -762,7 +134,7 @@
               <span class="format-badge">Free / Pro</span>
             </button>
             <button type="button" class="format-btn" id="fmt-tab-pst" role="tab" aria-selected="false" aria-controls="fmt-panel-pst" tabindex="-1">
-              <span>Outlook Data File (.PST)</span>
+              <span>Outlook File (.PST)</span>
               <span class="format-badge">Free / Pro</span>
             </button>
             <button type="button" class="format-btn" id="fmt-tab-csv" role="tab" aria-selected="false" aria-controls="fmt-panel-csv" tabindex="-1">
@@ -771,23 +143,23 @@
             </button>
             <button type="button" class="format-btn" id="fmt-tab-pdf" role="tab" aria-selected="false" aria-controls="fmt-panel-pdf" tabindex="-1">
               <span>Legal PDF Packets (.PDF)</span>
-              <span class="format-badge">Pro</span>
+              <span class="format-badge pro">Pro</span>
             </button>
             <button type="button" class="format-btn" id="fmt-tab-att" role="tab" aria-selected="false" aria-controls="fmt-panel-att" tabindex="-1">
               <span>Bulk Attachments</span>
-              <span class="format-badge">Pro</span>
+              <span class="format-badge pro">Pro</span>
             </button>
           </div>
 
           <div class="format-panels">
             <article class="format-detail" id="fmt-panel-eml" role="tabpanel" aria-labelledby="fmt-tab-eml">
               <h3>Standard Email Files (.EML)</h3>
-              <p>Creates one standard <code>.eml</code> file per message inside folders matching your mailbox hierarchy, preserving HTML bodies, inline images, and original file attachments.</p>
+              <p>Creates one standard <code>.eml</code> file per message inside folders matching your mailbox hierarchy, preserving formatting, inline images, and original file attachments.</p>
               <div class="format-meta">
                 <div><div class="format-meta-k">Best For</div><div class="format-meta-v">New Outlook, Thunderbird, Apple Mail, and individual record keeping</div></div>
-                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free: up to 25 emails/folder · Pro: unlimited</div></div>
+                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free Trial: up to 25 emails/folder · Pro: unlimited</div></div>
               </div>
-              <pre class="tree-box">Export_EML/
+              <pre class="tree-box" tabindex="0" aria-label="Example EML export directory tree">Export_EML/
   Inbox/
     00001_Q4_Audit_Closeout.eml
     00002_Tacoma_Warehouse_Lease_Addendum.eml
@@ -797,12 +169,12 @@
 
             <article class="format-detail" id="fmt-panel-mbox" role="tabpanel" aria-labelledby="fmt-tab-mbox" hidden>
               <h3>Universal Mailbox Archive (.MBOX)</h3>
-              <p>Packs a selected folder into a single <code>.mbox</code> file, or exports the entire mailbox into a matching directory tree of <code>.mbox</code> archives for cross-platform migration.</p>
+              <p>Packs a selected folder into a single <code>.mbox</code> file, or exports the entire mailbox into a matching directory tree of <code>.mbox</code> archives for moving mail to another app.</p>
               <div class="format-meta">
-                <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Mozilla Thunderbird, Apple Mail, and long-term plain-text archival</div></div>
-                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free: up to 25 emails/folder · Pro: unlimited</div></div>
+                <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Mozilla Thunderbird, Apple Mail, and long-term archival</div></div>
+                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free Trial: up to 25 emails/folder · Pro: unlimited</div></div>
               </div>
-              <pre class="tree-box">Export_MBOX/
+              <pre class="tree-box" tabindex="0" aria-label="Example MBOX export directory tree">Export_MBOX/
   Inbox.mbox
   Finance_and_Tax.mbox
   Archive/
@@ -814,20 +186,20 @@
               <p>Converts an old Outlook <code>.OST</code> file into a standard <code>.pst</code> file you can open directly in Classic Outlook. Saved safely so cancelled exports never leave half-written files.</p>
               <div class="format-meta">
                 <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Reopening old Microsoft 365 or work email files inside Classic Outlook</div></div>
-                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free: up to 25 emails/folder · Pro: unlimited</div></div>
+                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free Trial: up to 25 emails/folder · Pro: unlimited</div></div>
               </div>
-              <pre class="tree-box">Recovered_Mailbox.pst
-  (Mount in Classic Outlook via File &gt; Open &amp; Export &gt; Open Outlook Data File)</pre>
+              <pre class="tree-box" tabindex="0" aria-label="Example PST export instruction">Recovered_Mailbox.pst
+  (Open in Classic Outlook via File &gt; Open &amp; Export &gt; Open Outlook Data File)</pre>
             </article>
 
             <article class="format-detail" id="fmt-panel-csv" role="tabpanel" aria-labelledby="fmt-tab-csv" hidden>
               <h3>Email Spreadsheet Index (.CSV)</h3>
-              <p>Builds a searchable spreadsheet inventory listing Folder, Subject, From, Date (UTC), Attachment indicator, and message size, with automatic spreadsheet formula-injection protection.</p>
+              <p>Builds a searchable Excel spreadsheet listing Folder, Subject, From, Date (UTC), Attachment indicator, and message size, with automatic spreadsheet safety escaping for leading formula characters.</p>
               <div class="format-meta">
                 <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Compliance audits, discovery logs, and Excel filtering</div></div>
-                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free: up to 25 emails/folder · Pro: unlimited</div></div>
+                <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Free Trial: up to 25 emails/folder · Pro: unlimited</div></div>
               </div>
-              <pre class="tree-box">Folder,Subject,From,DateUTC,HasAttachments,SizeBytes
+              <pre class="tree-box" tabindex="0" aria-label="Example CSV export rows">Folder,Subject,From,DateUTC,HasAttachments,SizeBytes
 Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianaccounting.com&gt;",2026-02-18 16:42,true,254912</pre>
             </article>
 
@@ -838,7 +210,7 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
                 <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Legal discovery, tax documentation, HR case files, and auditor handoff</div></div>
                 <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Pro ($29.99 one-time) · Unlimited</div></div>
               </div>
-              <pre class="tree-box">Audit_Packets/
+              <pre class="tree-box" tabindex="0" aria-label="Example PDF export directory tree">Audit_Packets/
   Inbox/
     00001_Q4_Audit_Closeout.pdf
     00001_Q4_Audit_Closeout_attachments/
@@ -853,7 +225,7 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
                 <div><div class="format-meta-k">Best For</div><div class="format-meta-v">Collecting years of invoices, contracts, and receipts in one pass</div></div>
                 <div><div class="format-meta-k">Plan Allowance</div><div class="format-meta-v">Pro ($29.99 one-time) · Unlimited</div></div>
               </div>
-              <pre class="tree-box">Extracted_Attachments/
+              <pre class="tree-box" tabindex="0" aria-label="Example attachment folder tree">Extracted_Attachments/
   2026/
     pnair_at_meridianaccounting.com/
       Q4_Audit_Summary.pdf
@@ -866,32 +238,18 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
       </div>
     </section>
 
-    <section class="dark-band" id="walkthrough">
-      <div class="wrap">
-        <h2>App walkthrough</h2>
-        <p class="section-sub">Drag-and-drop opening, three-pane reading, filtered Light mode, two-step exporting, and legal PDF plus attachment output on Windows 11.</p>
-        <div class="video-shell">
-          <video controls preload="metadata" poster="store-kit/video/poster.png" width="1920" height="1080">
-            <source src="store-kit/video/vaultmail-trailer-1080p.mp4" type="video/mp4">
-            Your browser does not support embedded MP4 playback. <a href="store-kit/video/vaultmail-trailer-1080p.mp4">Download the 1080p walkthrough video</a>.
-          </video>
-        </div>
-        <p class="video-note">Silent 1080p slide walkthrough (22 seconds, 2.2 MB H.264 MP4) showing actual VaultMail v1.0.0 captures.</p>
-      </div>
-    </section>
-
     <section class="section" id="pricing">
       <div class="wrap">
         <h2>Never-expiring free trial, one-time Pro license</h2>
         <p class="section-sub">Download the never-expiring free trial from Microsoft Store to open any file size first. Buy the full license ($29.99 once) only if you need unlimited batch exports, PDF packets, Bulk Attachments, or date-range filters.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" aria-label="Comparison table of VaultMail Free Trial and Pro">
           <table>
-            <caption>Comparison of VaultMail Free ($0) and VaultMail Pro ($29.99 one-time)</caption>
+            <caption>Comparison of VaultMail Free Trial ($0, never expires) and VaultMail Pro ($29.99 one-time)</caption>
             <thead>
               <tr>
                 <th scope="col">Capability</th>
-                <th scope="col">Free ($0)</th>
+                <th scope="col">Free Trial ($0)</th>
                 <th scope="col">Pro ($29.99 One-Time)</th>
               </tr>
             </thead>
@@ -902,7 +260,7 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
                 <td><span class="pill-yes">Included</span></td>
               </tr>
               <tr>
-                <td>Offline HTML &amp; plain-text preview + save individual attachments</td>
+                <td>Offline email reading + save individual attachments</td>
                 <td><span class="pill-yes">Included</span></td>
                 <td><span class="pill-yes">Included</span></td>
               </tr>
@@ -918,17 +276,17 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
               </tr>
               <tr>
                 <td>Legal &amp; audit <code>.PDF</code> packets + companion attachment folders</td>
-                <td><span class="sr-only">Not included</span><span aria-hidden="true">-</span></td>
+                <td><span class="pill-pro">Pro only</span></td>
                 <td><span class="pill-yes">Unlimited</span></td>
               </tr>
               <tr>
                 <td>Bulk Attachment Extraction (<code>Year / Sender</code> folders)</td>
-                <td><span class="sr-only">Not included</span><span aria-hidden="true">-</span></td>
+                <td><span class="pill-pro">Pro only</span></td>
                 <td><span class="pill-yes">Unlimited</span></td>
               </tr>
               <tr>
                 <td>Date-range filtering (<code>From / To</code>)</td>
-                <td><span class="sr-only">Not included</span><span aria-hidden="true">-</span></td>
+                <td><span class="pill-pro">Pro only</span></td>
                 <td><span class="pill-yes">Included</span></td>
               </tr>
             </tbody>
@@ -937,11 +295,12 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
 
         <div class="install-bar" id="install">
           <div>
+            <span class="callout-label">Microsoft Store · Store ID 9PK40W8HTTVZ</span>
             <h3>Install VaultMail v1.0.0 for Windows 10 &amp; 11</h3>
-            <p>Distributed exclusively via Microsoft Store by HomeToy as a signed MSIX package (Store ID: <code>9PK40W8HTTVZ</code>; listing activates once Microsoft Store certification completes).</p>
+            <p>Published by HomeToy exclusively on Microsoft Store. Free trial never expires; full license is $29.99 once with no subscription.</p>
           </div>
           <div class="install-actions">
-            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Get on Microsoft Store</a>
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Open in Microsoft Store</a>
             <a class="btn btn-secondary" href="manual.html#opening">Where to Find .OST / .PST Files</a>
           </div>
         </div>
@@ -956,27 +315,27 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
         <div class="two-col">
           <div class="card">
             <h3>100% Offline &amp; Read-Only</h3>
-            <p>VaultMail never uploads email bodies, attachments, or filenames to any server, and this website loads zero third-party fonts or analytics scripts.</p>
+            <p>VaultMail never uploads email bodies, attachments, or filenames to any server, and this website loads zero third-party scripts or external fonts.</p>
             <ul>
               <li>Source <code>.OST</code> and <code>.PST</code> files open read-only and are never modified.</li>
-              <li>Email previews block JavaScript and remote tracking images.</li>
+              <li>Email previews block scripts and remote tracking images.</li>
               <li>Microsoft Store handles checkout only when you buy or restore Pro.</li>
             </ul>
             <div class="card-links">
-              <a class="btn btn-secondary" href="privacy.html">Read Full Privacy Policy</a>
+              <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
             </div>
           </div>
 
           <div class="card">
             <h3>User Manual &amp; In-App Reference</h3>
-            <p>Click <strong>Manual</strong> inside VaultMail v1.0.0 for an offline Quick Reference with default Outlook file paths, keyboard shortcuts, and export limits, or read the complete manual online.</p>
+            <p>Click <strong>Manual</strong> inside VaultMail v1.0.0 for an offline Quick Reference with default Outlook file paths, keyboard shortcuts, and export limits, or read the full guide online.</p>
             <ul>
-              <li>Default Windows paths for orphaned <code>.OST</code> and <code>.PST</code> files.</li>
-              <li>Step-by-step guide to all six export formats and keyboard navigation.</li>
-              <li>Troubleshooting for Outlook file locks (<code>OUTLOOK.EXE</code>) and WebView2.</li>
+              <li>Default Windows paths for finding <code>.OST</code> and <code>.PST</code> files.</li>
+              <li>Step-by-step guide to all six export formats and keyboard shortcuts.</li>
+              <li>Fixes for Outlook file locks (<code>OUTLOOK.EXE</code>) and display issues.</li>
             </ul>
             <div class="card-links">
-              <a class="btn btn-primary" href="manual.html">Open User Manual</a>
+              <a class="btn btn-secondary" href="manual.html">Open User Manual</a>
               <a class="btn btn-secondary" href="manual.html#troubleshooting">Troubleshooting</a>
             </div>
           </div>
@@ -985,69 +344,19 @@ Inbox,"Q4 Audit Closeout &amp; Vendor Ledger","Priya Nair &lt;pnair@meridianacco
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>VaultMail v1.0.0 · Offline Outlook .OST &amp; .PST Viewer &amp; Converter for Windows 10 &amp; 11.</div>
+      <div>VaultMail v1.0.0 by HomeToy · Offline Outlook .OST &amp; .PST Viewer &amp; Converter for Windows 10 &amp; 11.</div>
       <div class="footer-links">
         <a href="#formats">Exports</a>
         <a href="#pricing">Pricing</a>
         <a href="manual.html">User Manual</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="privacy.html#contact">Support Contact</a>
+        <a href="privacy.html#contact">Support</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      function wireTablist(listSelector, onActivate, vertical) {
-        const list = document.querySelector(listSelector);
-        if (!list) return;
-        const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-        function selectTab(idx, focusTab) {
-          tabs.forEach((t, i) => {
-            const active = i === idx;
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-            t.setAttribute('tabindex', active ? '0' : '-1');
-          });
-          if (focusTab) tabs[idx].focus();
-          onActivate(tabs[idx], idx);
-        }
-        tabs.forEach((tab, idx) => {
-          tab.addEventListener('click', () => selectTab(idx, false));
-          tab.addEventListener('keydown', (e) => {
-            let next = null;
-            if (e.key === 'ArrowRight' || (vertical && e.key === 'ArrowDown')) next = (idx + 1) % tabs.length;
-            else if (e.key === 'ArrowLeft' || (vertical && e.key === 'ArrowUp')) next = (idx - 1 + tabs.length) % tabs.length;
-            else if (e.key === 'Home') next = 0;
-            else if (e.key === 'End') next = tabs.length - 1;
-            if (next !== null) {
-              e.preventDefault();
-              selectTab(next, true);
-            }
-          });
-        });
-      }
-
-      const shotImg = document.getElementById('shotImg');
-      const shotCap = document.getElementById('shotCaption');
-      const shotPanel = document.getElementById('shot-panel');
-      wireTablist('.stage-tabs', (tab) => {
-        if (!shotImg) return;
-        shotImg.src = tab.dataset.src;
-        shotImg.alt = tab.dataset.alt;
-        if (shotCap) shotCap.textContent = tab.dataset.cap;
-        if (shotPanel) shotPanel.setAttribute('aria-labelledby', tab.id);
-      }, false);
-
-      const fmtPanels = Array.from(document.querySelectorAll('.format-detail[role="tabpanel"]'));
-      wireTablist('.format-list', (tab) => {
-        const targetId = tab.getAttribute('aria-controls');
-        fmtPanels.forEach((p) => {
-          p.hidden = p.id !== targetId;
-        });
-      }, true);
-    })();
-  </script>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

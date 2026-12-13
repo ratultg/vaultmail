@@ -5,263 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VaultMail Privacy Policy | Offline Outlook .OST &amp; .PST Viewer &amp; Converter</title>
   <meta name="description" content="VaultMail Privacy Policy: 100% offline processing on Windows 10 and 11, read-only .OST and .PST access, zero telemetry, zero cloud uploads, and Microsoft Store Pro licensing.">
-  <style>
-    :root {
-      --paper: #f4f2ec;
-      --paper-2: #eae6dc;
-      --surface: #ffffff;
-      --ink: #111318;
-      --ink-2: #3f4654;
-      --ink-3: #5e6675;
-      --rule: #d5cfc2;
-      --rule-strong: #9aa0ad;
-      --accent: #1d4ed8;
-      --accent-dark: #1e40af;
-      --ok-bg: #dcfce7;
-      --ok-fg: #14532d;
-      --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
-      --font-mono: 'Cascadia Mono', 'Consolas', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #0f1115;
-        --paper-2: #181d26;
-        --surface: #151922;
-        --ink: #edf1f7;
-        --ink-2: #c2cad6;
-        --ink-3: #96a1b2;
-        --rule: #28303f;
-        --rule-strong: #4a5568;
-        --accent: #60a5fa;
-        --accent-dark: #93c5fd;
-        --ok-bg: #122b1e;
-        --ok-fg: #86efac;
-      }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      text-decoration: none;
-      z-index: 200;
-    }
-    .skip-link:focus { left: 16px; }
-
-    a { color: var(--accent); }
-    a:hover { color: var(--accent-dark); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--paper);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .topbar-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 18px;
-      min-height: 44px;
-    }
-
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .top-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .top-links a {
-      text-decoration: none;
-      color: var(--ink-2);
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .top-links a:hover { color: var(--accent); }
-
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 44px 24px 80px;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.6vw, 2.75rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin: 0 0 12px;
-    }
-
-    .meta {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-3);
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .summary-box {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 18px 20px;
-      margin: 0 0 32px;
-    }
-
-    .summary-box strong {
-      display: block;
-      font-family: var(--font-display);
-      margin-bottom: 6px;
-    }
-
-    .summary-box p { margin: 0; color: var(--ink-2); }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: 22px;
-      letter-spacing: -0.015em;
-      margin: 34px 0 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    p { margin: 0 0 14px; color: var(--ink-2); max-width: 72ch; }
-    ul { margin: 0 0 16px; padding-left: 20px; color: var(--ink-2); max-width: 72ch; }
-    li { margin-bottom: 8px; }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.87em;
-      background: var(--paper-2);
-      color: var(--ink);
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 18px 20px;
-      margin-top: 12px;
-    }
-
-    .contact-card dl {
-      margin: 0;
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 8px 16px;
-      font-size: 15px;
-    }
-
-    .contact-card dt {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .contact-card dd {
-      margin: 0;
-      color: var(--ink-2);
-    }
-
-    footer {
-      border-top: 1px solid var(--rule);
-      padding: 26px 24px 40px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-3);
-    }
-
-    @media (max-width: 640px) {
-      .topbar-inner { padding: 8px 16px; gap: 8px; }
-      .top-links { gap: 14px; font-size: 13.5px; }
-      main { padding: 28px 16px 56px; }
-      .contact-card dl { grid-template-columns: 1fr; gap: 4px; }
-      .contact-card dd { margin-bottom: 8px; }
-    }
-  </style>
+  <link rel="canonical" href="https://ratultg.github.io/vaultmail/privacy.html">
+  <link rel="icon" type="image/png" href="assets/icon-64.png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
       <a class="brand" href="index.html">
-        <img src="store-kit/art/store-logo-300x300.png" alt="VaultMail icon" width="30" height="30">
+        <img src="assets/icon-64.png" alt="" width="30" height="30">
         <span>VaultMail</span>
       </a>
-      <nav class="top-links" aria-label="Privacy navigation">
+      <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="index.html">Product Page</a>
-        <a href="manual.html">User Manual</a>
-        <a href="#contact">Contact</a>
+        <a href="manual.html">Manual</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="#contact">Support</a>
+        <div class="nav-actions">
+          <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+        </div>
       </nav>
+      <div class="nav-mobile">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+        <details class="nav-drawer">
+          <summary>Menu</summary>
+          <nav class="nav-drawer-panel" aria-label="Mobile navigation">
+            <a href="index.html">Product Page</a>
+            <a href="manual.html">User Manual</a>
+            <a href="privacy.html" aria-current="page">Privacy Policy</a>
+            <a href="#contact">Support</a>
+            <a class="btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="doc-narrow">
     <h1>Privacy Policy</h1>
-    <div class="meta">VaultMail v1.0.0 · Effective Date: December 8, 2026 · Windows 10 &amp; 11 (Microsoft Store)</div>
+    <div class="doc-meta">VaultMail v1.0.0 · Effective Date: December 8, 2026 · Windows 10 &amp; 11 (Microsoft Store)</div>
 
     <div class="summary-box">
-      <strong>Short version</strong>
+      <span class="callout-label">Summary</span>
+      <strong>Zero data collection, zero cloud uploads</strong>
       <p>VaultMail processes Outlook <code>.OST</code> and <code>.PST</code> files strictly offline on your Windows PC. The app collects no personal data, sends no telemetry, and never uploads your emails, attachments, or filenames to any server.</p>
     </div>
 
@@ -293,21 +82,30 @@
     <p>If a future version of VaultMail changes how data is handled, this page will be updated with a new effective date before that release is published to Microsoft Store.</p>
 
     <h2 id="contact">6. Publisher &amp; Support Contact</h2>
-    <p>For privacy questions or support regarding VaultMail, contact the publisher below.</p>
+    <p>For privacy inquiries, bug reports, or product support regarding VaultMail, contact HomeToy through the official support tracker or Microsoft Store publisher contact.</p>
     <div class="contact-card">
       <dl>
         <dt>Application</dt>
-        <dd>VaultMail: OST &amp; PST Viewer &amp; Converter (v1.0.0)</dd>
+        <dd>VaultMail (v1.0.0 · Microsoft Store ID <code>9PK40W8HTTVZ</code>)</dd>
         <dt>Publisher</dt>
         <dd>HomeToy</dd>
-        <dt>Privacy &amp; Support</dt>
-        <dd><a href="mailto:support@vaultmail.app">support@vaultmail.app</a> (replace with live monitored support email)</dd>
+        <dt>Support &amp; Privacy</dt>
+        <dd><a href="https://github.com/ratultg/vaultmail/issues" rel="noopener">github.com/ratultg/vaultmail/issues</a></dd>
       </dl>
     </div>
   </main>
 
-  <footer>
-    VaultMail v1.0.0 · Offline Outlook .OST &amp; .PST Viewer &amp; Converter · <a href="index.html">Product Page</a> · <a href="manual.html">User Manual</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>VaultMail v1.0.0 by HomeToy · Offline Outlook .OST &amp; .PST Viewer &amp; Converter.</div>
+      <div class="footer-links">
+        <a href="index.html">Product Page</a>
+        <a href="manual.html">User Manual</a>
+        <a href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+      </div>
+    </div>
   </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
