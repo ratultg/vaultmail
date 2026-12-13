@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a problem opening, viewing, or exporting an Outlook .OST or .PST file
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not upload private .OST/.PST files or personal email screenshots here. Describe the error message and file details instead.
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (x64)
+        - Windows 11 (ARM64)
+        - Windows 10 (x64)
+        - Windows 10 (ARM64)
+    validations:
+      required: true
+  - type: dropdown
+    id: filetype
+    attributes:
+      label: Mailbox File Type
+      options:
+        - .OST (Microsoft 365 / Exchange / IMAP)
+        - .PST (Unicode / modern Outlook)
+        - .PST (ANSI / legacy Outlook)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: filesize
+    attributes:
+      label: Approximate File Size
+      placeholder: e.g. 2.4 GB
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the exact status bar message or steps to reproduce.
+    validations:
+      required: true

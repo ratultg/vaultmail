@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix "Outlook .OST / .PST File Locked" Errors on Windows | VaultMail</title>
+  <meta name="description" content="How to resolve Windows file lock errors caused by background OUTLOOK.EXE processes when opening or backing up Outlook .OST and .PST files.">
+  <link rel="canonical" href="https://ratultg.github.io/vaultmail/guides/fix-outlook-file-locked.html">
+  <link rel="icon" type="image/png" href="../assets/icon-64.png">
+  <meta property="og:title" content="How to Fix Outlook .OST and .PST File Locked Errors on Windows">
+  <meta property="og:description" content="Release background OUTLOOK.EXE file locks safely so you can inspect or copy your Outlook mailbox files.">
+  <meta property="og:image" content="https://ratultg.github.io/vaultmail/assets/og-card-1200x630.jpg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-64.png" alt="" width="30" height="30">
+        <span>VaultMail</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="../index.html">Product Page</a>
+        <a href="../manual.html">Manual</a>
+        <a href="../privacy.html">Privacy</a>
+        <div class="nav-actions">
+          <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+        </div>
+      </nav>
+      <div class="nav-mobile">
+        <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch color theme">Dark</button>
+        <details class="nav-drawer">
+          <summary>Menu</summary>
+          <nav class="nav-drawer-panel" aria-label="Mobile navigation">
+            <a href="../index.html">Product Page</a>
+            <a href="../manual.html">User Manual</a>
+            <a href="../privacy.html">Privacy Policy</a>
+            <a class="btn-primary" href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="doc-narrow">
+    <h1>How to Fix Outlook .OST and .PST File Lock Errors</h1>
+    <div class="doc-meta">Guide · Troubleshooting · Windows 10 &amp; 11</div>
+
+    <p>Even after you close the Microsoft Outlook window, <code>OUTLOOK.EXE</code> frequently stays running in the background for several minutes to finish syncing or indexing, keeping an exclusive Windows lock on your <code>.ost</code> and <code>.pst</code> files.</p>
+
+    <h2>Three Steps to Release the Lock Safely</h2>
+    <ol>
+      <li><strong>Exit Outlook cleanly:</strong> Click the system tray arrow near the Windows clock, right-click the Outlook icon if present, and select <strong>Exit</strong>.</li>
+      <li><strong>Confirm <code>OUTLOOK.EXE</code> has stopped:</strong> Press <kbd>Ctrl+Shift+Esc</kbd> to open Task Manager, look under <strong>Background processes</strong> for <strong>Microsoft Outlook</strong> (<code>OUTLOOK.EXE</code>), wait 15 seconds for it to close, or select it and click <strong>End task</strong>.</li>
+      <li><strong>Copy before inspecting:</strong> Once Outlook has exited, copy the <code>.ost</code> or <code>.pst</code> file to a separate backup folder (for example, <code>Documents\MailBackup\</code>) and open that copy in VaultMail. This lets you keep using Outlook while inspecting the backup copy.</li>
+    </ol>
+
+    <div class="callout warn">
+      <span class="callout-label">Other Lock Causes</span>
+      <strong>OneDrive or Search Indexer holding the file</strong>
+      <p>If your <code>.pst</code> file is stored inside a OneDrive-synced folder, OneDrive can temporarily lock it while syncing changes. Pause OneDrive sync briefly or move the backup copy to a non-OneDrive folder such as <code>C:\MailBackup\</code> before opening it.</p>
+    </div>
+
+    <h2>Related Guides</h2>
+    <ul>
+      <li><a href="find-outlook-ost-pst-files.html">Where Outlook stores .OST and .PST files on Windows</a></li>
+      <li><a href="open-ost-without-outlook.html">How to open an Outlook .OST file without Outlook</a></li>
+      <li><a href="../manual.html#troubleshooting">Full VaultMail Troubleshooting Reference</a></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>VaultMail v1.0.0 by HomeToy · Offline Outlook .OST &amp; .PST Viewer &amp; Converter.</div>
+      <div class="footer-links">
+        <a href="../index.html">Product Page</a>
+        <a href="../manual.html">User Manual</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="https://apps.microsoft.com/detail/9PK40W8HTTVZ" rel="noopener">Microsoft Store</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

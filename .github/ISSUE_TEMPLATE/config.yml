@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: VaultMail User Manual & Troubleshooting
+    url: https://ratultg.github.io/vaultmail/manual.html
+    about: Default Windows Outlook file paths, shortcuts, and file-lock fixes.
+  - name: Privacy Policy
+    url: https://ratultg.github.io/vaultmail/privacy.html
+    about: Offline processing and zero-telemetry details.

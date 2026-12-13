@@ -1,0 +1,20 @@
+name: Feature Request / Roadmap Vote
+description: Request a new capability or subscribe to upcoming VaultMail updates
+labels: ["enhancement"]
+body:
+  - type: checkboxes
+    id: interest
+    attributes:
+      label: Which upcoming features would help your workflow?
+      options:
+        - label: Full email body text search across all folders
+        - label: Password-protected / encrypted .PST support
+        - label: Command-line batch export for IT / automated archiving
+        - label: Calendar, Contacts, or Notes inspection
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe your use case
+      placeholder: What email task or migration are you trying to complete?
+    validations:
+      required: true
