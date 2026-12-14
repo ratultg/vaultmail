@@ -181,6 +181,7 @@ code, kbd {
   color: var(--ink);
   padding: 1px 5px;
   border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
 kbd {
